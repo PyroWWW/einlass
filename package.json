@@ -1,0 +1,12 @@
+{
+  "name": "einlass",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/*.test.js\"",
+    "dev": "wrangler dev",
+    "deploy": "npm test && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}
