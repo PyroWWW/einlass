@@ -6,18 +6,26 @@ const MON = ['Jan', 'Feb', 'März', 'Apr', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 
 export const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 export const TAG = 864e5, MINUTE = 6e4;
 
+// Abstand zu UTC je Stunde merken: Die Zeitzonen-Tabelle ist genau, aber langsam zu befragen
+const versatz = new Map();
+function abstand(ms) {
+  const k = Math.floor(ms / 36e5); let v = versatz.get(k);
+  if (v === undefined) {
+    const o = {}; for (const p of F.formatToParts(k * 36e5)) if (p.type !== 'literal') o[p.type] = Number(p.value);
+    v = Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute) - k * 36e5;
+    if (versatz.size > 5000) versatz.clear(); versatz.set(k, v);
+  }
+  return v;
+}
 /** Zerlegt einen Zeitpunkt in Berliner Ortszeit. wt: 0 = Sonntag */
 export function teile(ms) {
-  const o = {};
-  for (const p of F.formatToParts(ms)) if (p.type !== 'literal') o[p.type] = Number(p.value);
-  return { j: o.year, m: o.month, t: o.day, h: o.hour, mi: o.minute, wt: new Date(Date.UTC(o.year, o.month - 1, o.day)).getUTCDay() };
+  const d = new Date(ms + abstand(ms));
+  return { j: d.getUTCFullYear(), m: d.getUTCMonth() + 1, t: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), wt: d.getUTCDay() };
 }
 /** Berliner Ortszeit in Millisekunden, Sommerzeit eingeschlossen */
 export function berlin(j, m, t, h = 0, mi = 0) {
   const soll = Date.UTC(j, m - 1, t, h, mi);
-  let ms = soll;
-  for (let i = 0; i < 2; i++) { const x = teile(ms); ms += soll - Date.UTC(x.j, x.m - 1, x.t, x.h, x.mi); }
-  return ms;
+  return soll - abstand(soll - abstand(soll));
 }
 /** n Kalendertage früher, gleiche Uhrzeit auf der Wanduhr */
 export function tageZurueck(ms, n) { const x = teile(ms); return berlin(x.j, x.m, x.t - n, x.h, x.mi); }

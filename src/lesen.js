@@ -85,7 +85,7 @@ export function leseArtikel(html, spiele) {
   // Spieldatum fehlt im Text: nur dann zuordnen, wenn es genau ein Spiel gegen diesen Gegner sein kann
   if (!treffer.length && imKopf.length === 1) treffer = imKopf;
   const erg = { titel: `${teaser} ${titel}`.trim(), stand, spiele: {} };
-  if (!treffer.length) return erg;
+  if (!treffer.length) { if (imKopf.length) erg.zweifel = imKopf.map(s => s.id); return erg; }
 
   const andere = spiele.filter(s => !treffer.some(t => t.gegner === s.gegner)), funde = { mit: [], dk: [], frei: [] };
   let falsch = false, unplausibel = false, dkGleich = false, keinFrei = false;
@@ -131,7 +131,7 @@ export function leseArtikel(html, spiele) {
 export function uebernehmen(alt, neu) {
   const hat = t => !!t && (t.mit != null || t.dk != null || t.frei != null);
   if (!alt) return neu.unklar ? { termin: neu, art: 'unklar' } : { termin: neu, art: hat(neu) ? 'neu' : null };
-  const gilt = neu.quelle === alt.quelle || neu.stand > alt.stand;
+  const gilt = neu.quelle === alt.quelle || neu.stand >= alt.stand;
   if (!gilt) return { termin: neu.vergriffen ? { ...alt, vergriffen: true } : alt, art: null };
   if (neu.unklar) {
     if (alt.unklar) return { termin: { ...alt, stand: neu.stand, quelle: neu.quelle }, art: null };
@@ -148,7 +148,7 @@ export function uebernehmen(alt, neu) {
   }
   delete t.ohneZeit; if (offen.length) t.ohneZeit = offen;
   if (alt.vergriffen && neu.vergriffen !== true && neu.quelle !== alt.quelle) t.vergriffen = true;
-  delete t.unklar; delete t.bekannt;
+  delete t.unklar; delete t.bekannt; if (t.frei != null) delete t.keinFrei;
   const art = geaendert || (alt.unklar && alt.bekannt && hat(t)) ? 'anders' : !hat(alt) && hat(t) ? 'neu' : null;
   return { termin: t, art };
 }

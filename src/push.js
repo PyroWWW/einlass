@@ -42,7 +42,7 @@ export async function sende(abo, inhalt, { schluessel, absender, fetch: f = fetc
   try {
     const r = await f(abo.endpoint, { method: 'POST', redirect: 'manual', headers: { authorization: await vapidKopf(abo.endpoint, schluessel, absender, jetzt), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(ttl), urgency: 'high' }, body: await verschluessle(JSON.stringify(inhalt), abo.keys) });
     await r.body?.cancel?.();
-    const status = r.ok ? 'ok' : r.status === 404 || r.status === 410 ? 'weg' : r.status === 429 || r.status >= 500 ? 'spaeter' : 'fehler';
+    const status = r.ok ? 'ok' : [400, 404, 410].includes(r.status) ? 'weg' : [401, 403, 429].includes(r.status) || r.status >= 500 ? 'spaeter' : 'fehler';
     return { status, code: r.status };
   } catch { return { status: 'spaeter', code: 0 }; }
 }
