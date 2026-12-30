@@ -112,7 +112,7 @@ button.row:active,a.row:active{background:var(--raised)}
 .pre p{line-height:24px}
 .pre li{display:flex;gap:16px;justify-content:space-between;padding:8px 0;font-size:15px;line-height:20px;border-top:1px solid var(--line)}
 .pre ul{margin-top:12px}.pre li:last-child{padding-bottom:0}
-.pre li span:last-child{color:var(--ink2);text-align:end}
+.pre li span:last-child{white-space:nowrap;color:var(--ink2);text-align:end}
 .pre .and{color:var(--ink2);font-size:15px;line-height:20px;margin-top:12px}
 
 /* Anpassen */

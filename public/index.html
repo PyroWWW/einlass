@@ -1,1 +1,36 @@
-<!doctype html>Einlass
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Einlass</title>
+<meta name="description" content="Erinnert rechtzeitig an den Ticket-Vorverkauf von Hannover 96. Privates Projekt, keine Seite des Vereins.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f3f2" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#101011" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Einlass">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no,date=no,address=no">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/app.css">
+<link rel="modulepreload" href="/gemeinsam/regeln.js"><link rel="modulepreload" href="/gemeinsam/zeit.js"><link rel="modulepreload" href="/geraet.js"><link rel="modulepreload" href="/huelle.js"><link rel="modulepreload" href="/wappen.js"><link rel="modulepreload" href="/tor.js">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="app">
+  <main id="home" class="view tabview" role="tabpanel" aria-label="Spiele"></main>
+  <main id="noti" class="view tabview" role="tabpanel" aria-label="Mitteilungen" hidden></main>
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-a="tab" data-v="home" aria-selected="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 5h16M9.5 5v15M14.5 5v15"/></svg>Spiele</button>
+    <button role="tab" data-a="tab" data-v="noti" aria-selected="false"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8h-17C3.5 16 6 15 6 9M10 20.500a2.200 2.200 0 0 0 4 0"/></svg>Mitteilungen</button>
+  </nav>
+  <section id="game" class="view" hidden aria-label="Spiel"></section>
+  <div id="sheets"></div>
+</div>
+<noscript><p style="padding:24px">Einlass braucht JavaScript.</p></noscript>
+</body>
+</html>

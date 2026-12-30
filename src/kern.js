@@ -133,7 +133,7 @@ export class Kern {
   async holeWappen(n) {
     const adr = { ...this.lies('wappen', {}), ...this.wappenAdr }; if (this.wappenAdr) { this.merke('wappen', adr); this.wappenAdr = null; }
     const da = new Map(this.q('SELECT id, typ, um FROM wappen').map(w => [w.id, w])), kommend = [WIR, ...this.spiele().map(s => s.gegnerId)].map(String);
-    const fehlt = [...new Set(kommend)].filter(id => /^https:\/\//.test(adr[id] ?? '') && !da.get(id)?.typ && n - (da.get(id)?.um ?? 0) > 3 * STUNDE);
+    const fehlt = [...new Set(kommend)].filter(id => /^https:\/\//.test(adr[id] ?? '') && !da.get(id)?.typ && n - (da.get(id)?.um ?? 0) > 20 * MINUTE);
     this.merke('wappenAb', fehlt.length > 3 ? n + 20000 : null);
     for (const id of fehlt.slice(0, 3)) {
       let typ = null, daten = null;
